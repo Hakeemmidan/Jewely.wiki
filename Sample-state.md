@@ -64,6 +64,7 @@
   errors: {
     login: ["Incorrect username/password combination"],
     reviewForm: ["Review body and/or rating cannot be blank"],
+    productForm: ["Please fill out all product details"]
   },
   session: { currentUserId: 1 }
 }
