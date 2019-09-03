@@ -39,8 +39,7 @@
 | created_at | datetime      |  not null |
 | updated_at | datetime      |  not null|
 * associations: `belongs_to :author`, `belongs_to :product`
-* index on `author_id`
-* index on `prodcut_id`
+* index on `[:author_id, :prodcut_id] unique: true`
 
 ### `Carts`
 | column name       | data type | details  |
