@@ -50,5 +50,3 @@
 | updated_at | datetime      |  not null|
 
 * associations: `has_many :products`, `belongs_to :user`
-* index on `author_id`
-* index on `prodcut_id`
