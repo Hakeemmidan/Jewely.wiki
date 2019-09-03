@@ -57,6 +57,14 @@
         user_id: 1
       },
     }
-  }
+  },
+  ui: {
+    loading: true/false
+  },
+  errors: {
+    login: ["Incorrect username/password combination"],
+    reviewForm: ["Review body and/or rating cannot be blank"],
+  },
+  session: { currentUserId: 1 }
 }
 ```
