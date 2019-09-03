@@ -32,6 +32,7 @@
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
 | id            | integer       | not null, primary key |
+| review_title           | string       | not null |
 | review_body            | string       | not null |
 | review_rating            | integer       | not null |
 | author_id      | integer      |   not null, indexed, foreign_key|
