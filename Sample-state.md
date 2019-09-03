@@ -32,17 +32,17 @@
     productReviews: {
       1: {
         id: 1,
-        review_title: 'I love it!'
-        review_body: 'This Brazilian necklace is one of my fav purchases from this site',
-        review_rating: 5,
+        title: 'I love it!'
+        body: 'This Brazilian necklace is one of my fav purchases from this site',
+        rating: 5.0,
         authorId: 2,
         productId: 1
       },
       2: {
         id: 2,
-        review_title: 'Fantastic!'
-        review_body: 'love love love! if this was a bit thinner, it would be even more perfect',
-        review_rating: 4.5,
+        title: 'Fantastic!'
+        body: 'love love love! if this was a bit thinner, it would be even more perfect',
+        rating: 4.5,
         authorId: 1,
         productId: 2
       },
