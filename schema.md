@@ -50,3 +50,4 @@
 | updated_at | datetime      |  not null|
 
 * associations: `has_many :products`, `belongs_to :user`
+* index on `user_id`
