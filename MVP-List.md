@@ -19,6 +19,6 @@ Jewely, an Etsy clone, allows users to buy and sell jewelry on Jewely's website.
 * Logged-out users can view comments/reviews
 
 ### 6. Search
-* Both logged-in and logged-out users can search
+* Both logged-in and logged-out users can use the search bar feature
 
 ### 7. Production README
