@@ -30,4 +30,3 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `ProductShow`
 * `/Products/:productId/edit`
   * `ProductForm`
-* 
