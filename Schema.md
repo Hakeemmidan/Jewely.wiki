@@ -1,54 +1,64 @@
-### `Users`
+### `users`
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
-| id            | integer       | not null, primary key |
-| username      | string      |   not null, indexed, unique |
-| email | string      |  not null, indexed, unique |
-| password_digest | string      |  not null, unique |
-| session_token | string      |  not null, indexed, unique |
-| created_at | datetime      |  not null |
-| updated_at | datetime      |  not null|
-* associations: `has_many :products`, `has_many :reviews`, `has_one :cart`
+| `id`            | integer       | not null, primary key |
+| `username`      | string      |   not null, indexed, unique |
+| `email` | string      |  not null, indexed, unique |
+| `password_digest` | string      |  not null |
+| `session_token` | string      |  not null, indexed, unique |
+| `created_at` | datetime      |  not null |
+| `updated_at` | datetime      |  not null|
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
+* associations: `has_many :products`, `has_many :reviews`, `has_one :cart`
 
-### `Products`
+### `products`
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
-| id            | integer       | not null, primary key |
-| title      | string      |   not null, indexed|
-| description | string      |  not null, indexed, unique |
-| price | decimal      |  not null |
-| seller_id | integer      |  not null, indexed, foreign_key |
-| created_at | datetime      |  not null |
-| updated_at | datetime      |  not null|
-* associations: `belongs_to :seller`, `belongs_to :cart`, `has_many :reviews`
+| `id`            | integer       | not null, primary key |
+| `title`      | string      |   not null, indexed|
+| `description` | text      |  not null, indexed |
+| `price` | decimal      |  not null |
+| `seller_id` | integer      |  not null, indexed, foreign_key |
+| `cart_id` | integer      |  not null, indexed, foreign_key |
+| `review_id` | integer      |  not null, indexed, foreign_key |
+| `created_at` | datetime      |  not null |
+| `updated_at` | datetime      |  not null|
+* `seller_id` references `users`
+* `cart_id` references `cart`
+* `review_id` references `reviews`
 * index on `title`
 * index on `description`
 * index on `seller_id`
+* index on `cart_id`
+* index on `review_id`
+* associations: `belongs_to :seller`, `belongs_to :cart`, `has_many :reviews`
 
-### `Reviews`
+### `reviews`
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
-| id            | integer       | not null, primary key |
-| title           | string       | not null |
-| body            | string       | not null |
-| rating            | integer       | not null |
-| author_id      | integer      |   not null, indexed, foreign_key|
-| product_id | integer      |  not null, indexed, foreign_key |
-| created_at | datetime      |  not null |
-| updated_at | datetime      |  not null|
+| `id`            | integer       | not null, primary key |
+| `title`           | string       | not null |
+| `body`            | text       | not null |
+| `rating`            | integer       | not null |
+| `author_id`      | integer      |   not null, indexed, foreign_key|
+| `product_id` | integer      |  not null, indexed, foreign_key |
+| `created_at` | datetime      |  not null |
+| `updated_at` | datetime      |  not null|
+* `author_id`references `users`
+* `product_id` references `products`
+* index on `[:author_id, :product_id] unique: true`
 * associations: `belongs_to :author`, `belongs_to :product`
-* index on `[:author_id, :prodcut_id] unique: true`
 
-### `Carts`
+
+### `carts`
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
-| id            | integer       | not null, primary key |
-| user_id      | integer      |   not null, indexed, foreign_key|
-| created_at | datetime      |  not null |
-| updated_at | datetime      |  not null|
-
-* associations: `has_many :products`, `belongs_to :user`
+| `id`            | integer       | not null, primary key |
+| `user_id`      | integer      |   not null, indexed, foreign_key|
+| `created_at` | datetime      |  not null |
+| `updated_at` | datetime      |  not null|
+* `user_id` references `users`
 * index on `user_id`
+* associations: `has_many :products`, `belongs_to :user`
