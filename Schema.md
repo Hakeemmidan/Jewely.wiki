@@ -46,7 +46,7 @@
 | `id`            | integer       | not null, primary key |
 | `title`           | string       | not null |
 | `body`            | text       | not null |
-| `rating`            | integer       | not null, precision: 2, scale: 1 |
+| `rating`            | decimal       | not null, precision: 2, scale: 1 |
 | `author_id`      | integer      |   not null, indexed, foreign_key|
 | `product_id` | integer      |  not null, indexed, foreign_key |
 | `created_at` | datetime      |  not null |
