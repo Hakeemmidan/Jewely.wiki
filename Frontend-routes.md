@@ -9,19 +9,19 @@ Our components are organized as follows:
 
 The following routes, defined in `App`, will render components between `NavBar` and `Footer`
 
-* `/`
-  * `Splash`
+* `/products`
+  * `ProductsIndex`
+    * `ProductsIndexItem`
 * `/login`
   * `SessionForm`
 * `/signup`
   * `SessionForm`
-* `/products`
-  * `ProductsIndex`
-    * `ProductsIndexItem`
 * `/users/:userId`
   * `ProfileComponent`
     * `FavoriteItemsIndex`
       * `FavoriteItemsItem`
+    * `StoreItemsIndex`
+      * `StoreItemsItem`
 * `/sell`
   * `sellForm`
 * `/products/new`
