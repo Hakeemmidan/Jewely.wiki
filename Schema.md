@@ -19,7 +19,7 @@
 | `id`            | integer       | not null, primary key |
 | `title`      | string      |   not null, indexed|
 | `description` | text      |  not null, indexed |
-| `price` | decimal      |  not null |
+| `price` | decimal      |  not null, precision: 15, scale: 2 |
 | `seller_id` | integer      |  not null, indexed, foreign_key |
 | `cart_id` | integer      |  not null, indexed, foreign_key |
 | `review_id` | integer      |  not null, indexed, foreign_key |
@@ -33,6 +33,11 @@
 * index on `seller_id`
 * index on `cart_id`
 * index on `review_id`
+* precision and scale on `price` 
+  * precision limits total number of digits to 15 (including decimals)
+  * scale limits total number of decimals to 2
+  * Maximum price for product is $9,999,999,999,999.99
+
 * associations: `belongs_to :seller`, `belongs_to :cart`, `has_many :reviews`
 
 ### `reviews`
@@ -41,7 +46,7 @@
 | `id`            | integer       | not null, primary key |
 | `title`           | string       | not null |
 | `body`            | text       | not null |
-| `rating`            | integer       | not null |
+| `rating`            | integer       | not null, precision: 2, scale: 1 |
 | `author_id`      | integer      |   not null, indexed, foreign_key|
 | `product_id` | integer      |  not null, indexed, foreign_key |
 | `created_at` | datetime      |  not null |
@@ -49,6 +54,11 @@
 * `author_id`references `users`
 * `product_id` references `products`
 * index on `[:author_id, :product_id] unique: true`
+* precision and scale on `rating`
+  * precision limits total number of digits to 2 (including decimals)
+  * scale limits total number of decimals to 1
+  * Maximum rating for a product is 5.0
+    * Maximum numericality is done on the model validations level 
 * associations: `belongs_to :author`, `belongs_to :product`
 
 
