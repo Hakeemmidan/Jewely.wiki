@@ -18,7 +18,7 @@
 | :------------- |:-------------:| :-----|
 | `id`            | integer       | not null, primary key |
 | `title`      | string      |   not null, indexed|
-| `description` | text      |  not null, indexed |
+| `description` | text      |  not null, indexed | 
 | `price` | decimal      |  not null, precision: 15, scale: 2 |
 | `seller_id` | integer      |  not null, indexed, foreign_key |
 | `cart_id` | integer      |  not null, indexed, foreign_key |
