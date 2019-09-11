@@ -14,6 +14,7 @@ Jewely, an Etsy clone, that allows users to buy and sell jewelry
 ### 4. Shopping Cart (9/13/19, 1 day)
 * Both logged-in and logged-out users can add items to cart
 * Both logged-in and logged-out users remove items from cart
+* Only logged-in users can checkout (simulate checkout)
 
 ### 5. Comments / Reviews (9/15/19, 2 days)
 * Logged-in users can create comments/reviews
