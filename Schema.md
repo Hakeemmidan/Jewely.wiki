@@ -22,7 +22,6 @@
 | `price` | decimal      |  not null, precision: 15, scale: 2 |
 | `seller_id` | integer      |  not null, indexed, foreign_key |
 | `cart_id` | integer      |  not null, indexed, foreign_key |
-| `review_id` | integer      |  not null, indexed, foreign_key |
 | `created_at` | datetime      |  not null |
 | `updated_at` | datetime      |  not null|
 * `seller_id` references `users`
