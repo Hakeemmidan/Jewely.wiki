@@ -11,7 +11,11 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* associations: `has_many :products`, `has_many :reviews`, `has_one :cart`
+* associations: 
+  `has_many :products`,
+  `has_many :reviews`,
+  `has_one :cart`,
+  `has_many :products` through `:cart`
 
 ### `products`
 | column name       | data type | details  |
@@ -36,8 +40,11 @@
   * precision limits total number of digits to 15 (including decimals)
   * scale limits total number of decimals to 2
   * Maximum price for product is $9,999,999,999,999.99
-
-* associations: `belongs_to :seller`, `belongs_to :cart`, `has_many :reviews`
+* associations: 
+  `belongs_to :seller`,
+  `has_many :reviews`,
+  `belongs_to :cart`, 
+  `has_many :consumers` through `:cart`
 
 ### `reviews`
 | column name       | data type | details  |
@@ -65,9 +72,11 @@
 | column name       | data type | details  |
 | :------------- |:-------------:| :-----|
 | `id`            | integer       | not null, primary key |
-| `user_id`      | integer      |   not null, indexed, foreign_key|
+| `customer_id`      | integer      |   not null, indexed, foreign_key|
+| `product_id`      | integer      |   not null, indexed, foreign_key|
 | `created_at` | datetime      |  not null |
 | `updated_at` | datetime      |  not null|
-* `user_id` references `users`
-* index on `user_id`
-* associations: `has_many :products`, `belongs_to :user`
+* `customer_id` references `users`
+* index on `customer_id`
+* index on `product_id`
+* associations: `belongs_to :product`, `belongs_to :customer`
