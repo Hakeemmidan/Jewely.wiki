@@ -59,7 +59,7 @@
 | `updated_at` | datetime      |  not null|
 * `author_id`references `users`
 * `product_id` references `products`
-* index on `[:author_id, :product_id] unique: true`
+* index on `[:author_id, :product_id]`
 * precision and scale on `rating`
   * precision limits total number of digits to 2 (including decimals)
   * scale limits total number of decimals to 1
